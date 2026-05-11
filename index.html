@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE | High-Street Luxury & Exclusivity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@100;300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --champagne: #F7E7CE;
+            --charcoal: #1A1A1A;
+            --nude: #E8D5C4;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .glass-form {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F7E7CE 50%, #D4AF37 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-premium {
+            background: linear-gradient(90deg, #D4AF37, #F7E7CE);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-premium:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .floating-card {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .cinematic-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.9) 100%);
+        }
+
+        .form-glow:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header class="fixed w-full z-50 px-8 py-6 flex justify-between items-center bg-transparent transition-all duration-500" id="navbar">
+        <div class="text-2xl font-semibold tracking-[0.3em] uppercase">Elite</div>
+        <div class="hidden md:flex space-x-8 text-xs tracking-widest uppercase font-light">
+            <a href="#collections" class="hover:text-[#D4AF37] transition">Collections</a>
+            <a href="#best-sellers" class="hover:text-[#D4AF37] transition">Best Sellers</a>
+            <a href="#atelier" class="hover:text-[#D4AF37] transition">The Atelier</a>
+        </div>
+        <a href="https://wa.me/2349017430885" class="border border-white/30 px-6 py-2 text-[10px] tracking-widest uppercase hover:bg-white hover:text-black transition inline-block">Order Now</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-20 px-6 lg:px-20 overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-[-1]">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=2070" alt="Cinematic Fashion" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 cinematic-overlay"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 w-full gap-12 items-center">
+            <!-- Left Side: Copy -->
+            <div id="hero-content">
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="h-[1px] w-8 bg-[#D4AF37]"></div>
+                    <span class="text-[#D4AF37] uppercase tracking-[0.4em] text-[10px]">Premium 2024 Collection</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl leading-tight mb-6">Wear <span class="italic serif">Confidence</span>. Own The <span class="gold-gradient">Spotlight.</span></h1>
+                <p class="text-lg text-gray-300 font-light mb-8 max-w-lg leading-relaxed">
+                    Exclusive high-street and luxury pieces designed for the woman who doesn't just enter a room—she commands it.
+                </p>
+                
+                <div class="flex items-center space-x-6 mb-10">
+                    <div class="flex -space-x-3">
+                        <img src="https://i.pravatar.cc/100?u=1" class="w-10 h-10 rounded-full border-2 border-black" />
+                        <img src="https://i.pravatar.cc/100?u=2" class="w-10 h-10 rounded-full border-2 border-black" />
+                        <img src="https://i.pravatar.cc/100?u=3" class="w-10 h-10 rounded-full border-2 border-black" />
+                    </div>
+                    <div class="text-xs tracking-wide">
+                        <span class="block font-bold">5,000+ COMPLIMENTED WOMEN</span>
+                        <span class="text-gray-400 font-light">Join the elite circle of fashionistas.</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#collections" class="btn-premium px-10 py-4 text-black font-bold uppercase text-xs tracking-widest inline-block">Shop Collection</a>
+                    <a href="https://wa.me/2349017430885" class="border border-white/20 hover:border-white px-10 py-4 text-white font-bold uppercase text-xs tracking-widest backdrop-blur-md inline-block">WhatsApp Order</a>
+                </div>
+            </div>
+
+            <!-- Right Side: Form & Floating Elements -->
+            <div class="relative" id="hero-form">
+                <div class="glass-form p-8 rounded-2xl relative z-10">
+                    <h3 class="text-2xl serif italic mb-2">Claim Your Style</h3>
+                    <p class="text-gray-400 text-xs mb-6 uppercase tracking-widest">Limited Pieces Available Daily</p>
+                    
+                    <form id="orderForm" class="space-y-4">
+                        <input type="text" id="fullName" placeholder="Full Name" class="w-full bg-white/5 border border-white/10 p-4 text-sm form-glow transition rounded" required>
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="tel" id="phone" placeholder="Phone Number" class="w-full bg-white/5 border border-white/10 p-4 text-sm form-glow transition rounded" required>
+                            <select id="size" class="w-full bg-white/5 border border-white/10 p-4 text-sm form-glow transition rounded text-gray-400" required>
+                                <option value="">Select Size</option>
+                                <option value="XS - 6">XS - 6</option>
+                                <option value="S - 8">S - 8</option>
+                                <option value="M - 10">M - 10</option>
+                                <option value="L - 12">L - 12</option>
+                            </select>
+                        </div>
+                        <input type="text" id="clothType" placeholder="Type of Cloth (e.g., Blazer, Gown)" class="w-full bg-white/5 border border-white/20 p-4 text-sm form-glow transition rounded shadow-[0_0_10px_rgba(37,211,102,0.1)]" required>
+                        <button type="submit" class="w-full btn-premium py-5 text-black font-black uppercase text-sm tracking-[0.2em] shadow-xl">Secure My Outfit Now</button>
+                    </form>
+                    <p class="text-[10px] text-center mt-4 text-gray-500 uppercase tracking-tighter">Fast Nationwide Delivery • Secure Checkout</p>
+                </div>
+
+                <!-- Floating Card -->
+                <div class="absolute -top-10 -right-10 floating-card hidden md:block z-20">
+                    <div class="glass-form p-4 rounded-xl flex items-center space-x-4 border-[#D4AF37]/30">
+                        <img src="asset/img/img1.jpeg" class="w-16 h-20 object-cover rounded shadow-lg">
+                        <div>
+                            <p class="text-[10px] text-[#D4AF37] font-bold">TRENDING NOW</p>
+                            <p class="text-sm font-semibold italic">Coporate slik Dress</p>
+                            <p class="text-xs text-gray-400">Only 3 Left</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="bg-white py-6 overflow-hidden">
+        <style>
+            @keyframes scroll-left {
+                0% {
+                    transform: translateX(100%);
+                }
+                100% {
+                    transform: translateX(-100%);
+                }
+            }
+            
+            .scrolling-text {
+                display: flex;
+                gap: 4rem;
+                animation: scroll-left 30s linear infinite;
+                white-space: nowrap;
+            }
+            
+            .scrolling-text span {
+                font-weight: bold;
+                font-size: 1.5rem;
+                letter-spacing: -0.05em;
+                opacity: 0.4;
+                filter: grayscale(100%);
+                flex-shrink: 0;
+            }
+        </style>
+        <div class="scrolling-text">
+            <span class="text-black">*VOGUE</span>
+            <span class="text-black">ELLE</span>
+            <span class="text-black">BAZAAR</span>
+            <span class="text-black">COSMOPOLITAN</span>
+            <span class="text-black">VOGUE</span>
+            <span class="text-black">ELLE</span>
+            <span class="text-black">BAZAAR</span>
+            <span class="text-black">COSMOPOLITAN*</span>
+            <span class="text-black">*VOGUE</span>
+            <span class="text-black">ELLE</span>
+            <span class="text-black">BAZAAR</span>
+            <span class="text-black">COSMOPOLITAN</span>
+            <span class="text-black">VOGUE</span>
+            <span class="text-black">ELLE</span>
+            <span class="text-black">BAZAAR</span>
+            <span class="text-black">COSMOPOLITAN*</span>
+        </div>
+    </section>
+
+    <!-- COLLECTIONS GRID -->
+    <section id="collections" class="py-32 px-6 lg:px-20 bg-[#0a0a0a]">
+        <div class="text-center mb-20">
+            <h2 class="text-5xl md:text-6xl serif mb-4 italic">The Curated Gallery</h2>
+            <p class="text-gray-500 uppercase tracking-[0.3em] text-xs">Exclusivity in every stitch</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Product 1 -->
+            <div class="group relative overflow-hidden cursor-pointer product-card">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                    <h4 class="text-2xl serif italic mb-2">Luxe Corset Blazer</h4>
+                    <p class="text-xs text-gray-300 mb-2 leading-relaxed">Designed to sculpt your silhouette with architectural precision.</p>
+                    <p class="text-[#D4AF37] font-bold text-lg mb-4">₦45,000</p>
+                    <div class="flex space-x-2">
+                        <a href="https://wa.me/2349017430885?text=I%20want%20to%20order%20the%20Luxe%20Corset%20Blazer%20-%20₦45,000" class="bg-white text-black text-[10px] font-bold px-6 py-3 uppercase flex-grow inline-block text-center">Order Now</a>
+                        <a href="https://wa.me/2349017430885" class="bg-[#25D366] p-3 text-white inline-block">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.406.836 2.964 1.277 4.557 1.278 4.85 0 8.795-3.945 8.798-8.796.001-2.35-.913-4.559-2.574-6.22-1.66-1.661-3.868-2.573-6.218-2.573-4.85 0-8.795 3.945-8.798 8.797-.001 1.704.489 3.364 1.416 4.812l-.934 3.41 3.493-.916zm10.748-4.966c-.294-.148-1.741-.859-2.011-.958-.27-.099-.465-.148-.661.148-.195.297-.758.958-.929 1.156-.172.197-.343.223-.637.074-.294-.148-1.241-.458-2.365-1.46-0.874-.78-1.464-1.742-1.636-2.039-.172-.297-.018-.458.129-.606.133-.133.294-.347.441-.52.147-.173.196-.297.294-.495.099-.198.05-.371-.024-.52-.074-.148-.661-1.593-.906-2.185-.238-.579-.479-.5-.661-.51-.171-.009-.367-.01-.563-.01-.196 0-.514.074-.783.371-.269.297-1.028 1.006-1.028 2.455 0 1.448 1.053 2.848 1.2 3.046.147.198 2.073 3.165 5.021 4.44.702.303 1.25.484 1.677.619.704.223 1.345.192 1.852.116.565-.085 1.741-.711 1.986-1.397.245-.685.245-1.272.171-1.397-.074-.124-.27-.198-.564-.346z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="group relative overflow-hidden cursor-pointer product-card">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                    <h4 class="text-2xl serif italic mb-2">Champagne Gala Gown</h4>
+                    <p class="text-xs text-gray-300 mb-2 leading-relaxed">Liquid silk that dances with every movement you make.</p>
+                    <p class="text-[#D4AF37] font-bold text-lg mb-4">₦65,000</p>
+                    <div class="flex space-x-2">
+                        <a href="https://wa.me/2349017430885?text=I%20want%20to%20order%20the%20Champagne%20Gala%20Gown%20-%20₦65,000" class="bg-white text-black text-[10px] font-bold px-6 py-3 uppercase flex-grow inline-block text-center">Order Now</a>
+                        <a href="https://wa.me/2349017430885" class="bg-[#25D366] p-3 text-white inline-block">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.406.836 2.964 1.277 4.557 1.278 4.85 0 8.795-3.945 8.798-8.796.001-2.35-.913-4.559-2.574-6.22-1.66-1.661-3.868-2.573-6.218-2.573-4.85 0-8.795 3.945-8.798 8.797-.001 1.704.489 3.364 1.416 4.812l-.934 3.41 3.493-.916zm10.748-4.966c-.294-.148-1.741-.859-2.011-.958-.27-.099-.465-.148-.661.148-.195.297-.758.958-.929 1.156-.172.197-.343.223-.637.074-.294-.148-1.241-.458-2.365-1.46-0.874-.78-1.464-1.742-1.636-2.039-.172-.297-.018-.458.129-.606.133-.133.294-.347.441-.52.147-.173.196-.297.294-.495.099-.198.05-.371-.024-.52-.074-.148-.661-1.593-.906-2.185-.238-.579-.479-.5-.661-.51-.171-.009-.367-.01-.563-.01-.196 0-.514.074-.783.371-.269.297-1.028 1.006-1.028 2.455 0 1.448 1.053 2.848 1.2 3.046.147.198 2.073 3.165 5.021 4.44.702.303 1.25.484 1.677.619.704.223 1.345.192 1.852.116.565-.085 1.741-.711 1.986-1.397.245-.685.245-1.272.171-1.397-.074-.124-.27-.198-.564-.346z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="group relative overflow-hidden cursor-pointer product-card">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                    <h4 class="text-2xl serif italic mb-2">Midnight Cut-Out Set</h4>
+                    <p class="text-xs text-gray-300 mb-2 leading-relaxed">The ultimate power-move outfit for elite gatherings.</p>
+                    <p class="text-[#D4AF37] font-bold text-lg mb-4">₦55,000</p>
+                    <div class="flex space-x-2">
+                        <a href="https://wa.me/2349017430885?text=I%20want%20to%20order%20the%20Midnight%20Cut-Out%20Set%20-%20₦55,000" class="bg-white text-black text-[10px] font-bold px-6 py-3 uppercase flex-grow inline-block text-center">Order Now</a>
+                        <a href="https://wa.me/2349017430885" class="bg-[#25D366] p-3 text-white inline-block">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.406.836 2.964 1.277 4.557 1.278 4.85 0 8.795-3.945 8.798-8.796.001-2.35-.913-4.559-2.574-6.22-1.66-1.661-3.868-2.573-6.218-2.573-4.85 0-8.795 3.945-8.798 8.797-.001 1.704.489 3.364 1.416 4.812l-.934 3.41 3.493-.916zm10.748-4.966c-.294-.148-1.741-.859-2.011-.958-.27-.099-.465-.148-.661.148-.195.297-.758.958-.929 1.156-.172.197-.343.223-.637.074-.294-.148-1.241-.458-2.365-1.46-0.874-.78-1.464-1.742-1.636-2.039-.172-.297-.018-.458.129-.606.133-.133.294-.347.441-.52.147-.173.196-.297.294-.495.099-.198.05-.371-.024-.52-.074-.148-.661-1.593-.906-2.185-.238-.579-.479-.5-.661-.51-.171-.009-.367-.01-.563-.01-.196 0-.514.074-.783.371-.269.297-1.028 1.006-1.028 2.455 0 1.448 1.053 2.848 1.2 3.046.147.198 2.073 3.165 5.021 4.44.702.303 1.25.484 1.677.619.704.223 1.345.192 1.852.116.565-.085 1.741-.711 1.986-1.397.245-.685.245-1.272.171-1.397-.074-.124-.27-.198-.564-.346z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMOTIONAL STORY SECTION -->
+    <section id="atelier" class="py-24 px-6 lg:px-20 grid lg:grid-cols-2 gap-16 items-center bg-[#050505]">
+        <div class="relative">
+            <div class="aspect-square relative overflow-hidden rounded-tr-[100px]">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover reveal-img">
+            </div>
+            <div class="absolute -bottom-10 -right-10 w-64 h-80 overflow-hidden border-8 border-[#050505] rounded-xl hidden md:block">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover">
+            </div>
+        </div>
+        <div class="space-y-8">
+            <h2 class="text-5xl serif italic leading-tight">Because Every Woman Deserves Her <span class="gold-gradient">Main Character</span> Moment.</h2>
+            <p class="text-gray-400 font-light leading-relaxed text-lg">
+                We don't just sell clothes. We sell the feeling of walking into a room and knowing you're the best-dressed woman there. Our pieces are sourced for those who value quality over quantity and style over trends.
+            </p>
+            <div class="grid grid-cols-2 gap-8 py-4">
+                <div>
+                    <h5 class="text-[#D4AF37] font-bold mb-2 uppercase text-xs tracking-widest">Hand-Picked</h5>
+                    <p class="text-xs text-gray-500">Every fabric and stitch is inspected for perfection.</p>
+                </div>
+                <div>
+                    <h5 class="text-[#D4AF37] font-bold mb-2 uppercase text-xs tracking-widest">Elite Service</h5>
+                    <p class="text-xs text-gray-500">24/7 Personal shopping assistance via WhatsApp.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INSTAGRAM-STYLE GALLERY -->
+    <section id="best-sellers" class="py-24">
+        <div class="text-center mb-16 px-6">
+            <h3 class="text-4xl serif italic mb-2">Our Collection</h3>
+            <p class="text-gray-500 text-xs tracking-[0.4em] uppercase">Explore our curated styles</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 px-2">
+            <div class="aspect-square bg-gray-900 overflow-hidden relative group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                    <p class="text-[#D4AF37] font-bold text-sm mb-2">₦38,000</p>
+                    <a href="https://wa.me/2349017430885?text=I%20want%20to%20order%20this%20item%20-%20%E2%82%A638,000" class="bg-white text-black text-[9px] font-bold px-3 py-2 uppercase text-center rounded">Order Now</a>
+                </div>
+            </div>
+            <div class="aspect-square bg-gray-900 overflow-hidden relative group cursor-pointer">
+                <img src="asset/img/img1.jpeg" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                    <p class="text-[#D4AF37] font-bold text-sm mb-2">₦42,000</p>
+                    <a href="https://wa.me/2349017430885?text=I%20want%20to%20order%20this%20item%20-%20%E2%82%A642,000" class="bg-white text-black text-[9px] font-bold px-3 py-2 uppercase text-center rounded">Order Now</a>
+                </div>
+            </div>
+            <div class="aspect-square bg-gray-900 overflow-hidden relative group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                    <p class="text-[#D4AF37] font-bold text-sm mb-2">₦48,500</p>
+                    <a href="https://wa.me/2349017430885?text=I%20want%20to%20order%20this%20item%20-%20%E2%82%A648,500" class="bg-white text-black text-[9px] font-bold px-3 py-2 uppercase text-center rounded">Order Now</a>
+                </div>
+            </div>
+            <div class="aspect-square bg-gray-900 overflow-hidden relative group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                    <p class="text-[#D4AF37] font-bold text-sm mb-2">₦52,000</p>
+                    <a href="https://wa.me/2349017430885?text=I%20want%20to%20order%20this%20item%20-%20%E2%82%A652,000" class="bg-white text-black text-[9px] font-bold px-3 py-2 uppercase text-center rounded">Order Now</a>
+                </div>
+            </div>
+            <div class="aspect-square bg-gray-900 overflow-hidden relative group cursor-pointer">
+                <img src="asset/img/img2.jpeg" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                    <p class="text-[#D4AF37] font-bold text-sm mb-2">₦45,500</p>
+                    <a href="https://wa.me/2349017430885?text=I%20want%20to%20order%20this%20item%20-%20%E2%82%A645,500" class="bg-white text-black text-[9px] font-bold px-3 py-2 uppercase text-center rounded">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 bg-white text-black">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="mb-12">
+                <span class="text-5xl text-[#D4AF37]">“</span>
+                <p class="text-3xl md:text-4xl serif italic leading-snug">
+                    I wore the Midnight Satin Dress to a gala and I've never felt more powerful. People genuinely thought it was a bespoke designer piece from Paris. The fit was absolutely flawless.
+                </p>
+                <div class="mt-8">
+                    <p class="font-bold uppercase tracking-widest text-sm">Sarah Jenkins</p>
+                    <p class="text-xs text-gray-500 uppercase">Verified Fashion Consultant</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-32 relative overflow-hidden flex flex-col items-center justify-center text-center px-6">
+        <div class="absolute inset-0 z-[-1]">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-black/60"></div>
+        </div>
+        <h2 class="text-5xl md:text-7xl serif italic mb-8">Ready to Elevate <br>Your Wardrobe?</h2>
+        <p class="text-gray-300 max-w-xl mb-12 font-light">Join thousands of women who have transformed their confidence through our exclusive collections.</p>
+        <a href="https://wa.me/2349017430885" class="btn-premium px-16 py-6 text-black font-black uppercase text-sm tracking-[0.4em] shadow-2xl inline-block">Start Your Transformation</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/5 text-center text-[10px] tracking-[0.3em] text-gray-600 uppercase">
+        <p>&copy; 2024 ELITE LUXURY ATELIER. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/2349017430885" class="whatsapp-float">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.406.836 2.964 1.277 4.557 1.278 4.85 0 8.795-3.945 8.798-8.796.001-2.35-.913-4.559-2.574-6.22-1.66-1.661-3.868-2.573-6.218-2.573-4.85 0-8.795 3.945-8.798 8.797-.001 1.704.489 3.364 1.416 4.812l-.934 3.41 3.493-.916zm10.748-4.966c-.294-.148-1.741-.859-2.011-.958-.27-.099-.465-.148-.661.148-.195.297-.758.958-.929 1.156-.172.197-.343.223-.637.074-.294-.148-1.241-.458-2.365-1.46-0.874-.78-1.464-1.742-1.636-2.039-.172-.297-.018-.458.129-.606.133-.133.294-.347.441-.52.147-.173.196-.297.294-.495.099-.198.05-.371-.024-.52-.074-.148-.661-1.593-.906-2.185-.238-.579-.479-.5-.661-.51-.171-.009-.367-.01-.563-.01-.196 0-.514.074-.783.371-.269.297-1.028 1.006-1.028 2.455 0 1.448 1.053 2.848 1.2 3.046.147.198 2.073 3.165 5.021 4.44.702.303 1.25.484 1.677.619.704.223 1.345.192 1.852.116.565-.085 1.741-.711 1.986-1.397.245-.685.245-1.272.171-1.397-.074-.124-.27-.198-.564-.346z"/></svg>
+    </a>
+
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Reveal
+        const tl = gsap.timeline();
+        tl.from("#hero-content", { x: -100, opacity: 0, duration: 1.2, ease: "power4.out" })
+          .from("#hero-form", { x: 100, opacity: 0, duration: 1.2, ease: "power4.out" }, "-=1");
+
+        // Product Cards Scroll Animation
+        gsap.utils.toArray(".product-card").forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black', 'py-4', 'border-b', 'border-white/10');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('bg-black', 'py-4', 'border-b', 'border-white/10');
+                nav.classList.add('py-6');
+            }
+        });
+
+        // Image Reveal
+        gsap.from(".reveal-img", {
+            scrollTrigger: {
+                trigger: ".reveal-img",
+                start: "top 80%"
+            },
+            scale: 1.2,
+            duration: 2,
+            ease: "power2.out"
+        });
+
+        // Form Submission Handler
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            const size = document.getElementById('size').value;
+            const clothType = document.getElementById('clothType').value;
+            
+            // Create customized WhatsApp message
+            const message = `Hello! 👋\n\nI would like to place an order with the following details:\n\n📝 *Customer Name:* ${fullName}\n📱 *Phone Number:* ${phone}\n👕 *Type of Cloth:* ${clothType}\n📏 *Size:* ${size}\n\nPlease confirm availability and provide payment details.\n\nThank you!`;
+            
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Redirect to WhatsApp with the message
+            window.open(`https://wa.me/2349017430885?text=${encodedMessage}`, '_blank');
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>
